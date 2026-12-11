@@ -11,8 +11,7 @@ import org.springframework.web.server.ResponseStatusException;
 @RestController
 public class MultasApp {
     // Tarifa por dia de cada seccion
-    private static final Map<String, Integer> TARIFAS = Map.of("infantil", 3, "general", 5, "referencia", 10);
-
+    private static final Map<String, Integer> TARIFAS = Map.of("infantil", 3, "general", 5, "referencia", 10, "fantasia", 4, "eutopia", 5, "gays",2);
     record Multa(String seccion, int diasAtraso, int multaPorDia, int multaTotal) {}
 
     public static void main(String[] args) {
