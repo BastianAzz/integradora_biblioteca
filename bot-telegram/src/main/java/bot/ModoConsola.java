@@ -1,12 +1,5 @@
 package bot;
 
-// ============================================================
-//  ModoConsola.java  ->  PARA PROBAR LA LOGICA SIN TELEGRAM
-//  Corre ESTA clase y platicas con tu bot en la terminal.
-//  Sirve para revisar que la logica responde antes de conectar
-//  Telegram. (La entrega es con Telegram, con la clase Main.)
-// ============================================================
-
 import java.util.Scanner;
 
 public class ModoConsola {

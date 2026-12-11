@@ -39,12 +39,12 @@ public class BibliotecaApp {
     CommandLineRunner datos(AutorRepo autores, LibroRepo libros) {
         return args -> {
             if (autores.count() > 0) return;
-            Autor rulfo = autores.save(new Autor("Juan Rulfo"));
-            Autor gabo = autores.save(new Autor("Gabriel Garcia Marquez"));
-            libros.save(new Libro("Pedro Paramo", "General", rulfo));
-            libros.save(new Libro("Cien anos de soledad", "General", gabo));
-            Autor dahl = autores.save(new Autor("Roald Dahl"));
-            libros.save(new Libro("Matilda", "Infantil", dahl));
+            Autor suzan = autores.save(new Autor("Suzan Colins"));
+            Autor ran = autores.save(new Autor("Ransom Riggs"));
+            libros.save(new Libro("Los juegos del hambre", "eutopia", suzan));
+            libros.save(new Libro("Miss peregrine", "fantasia", ran));
+            Autor terry = autores.save(new Autor("Terry Praychett"));
+            libros.save(new Libro("Buenos Presagios", "gays", terry));
         };
     }
 }

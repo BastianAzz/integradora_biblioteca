@@ -15,8 +15,6 @@ package bot;
 //  Las credenciales del Basic Auth se leen del archivo
 //  credenciales.txt, con este formato en UNA linea:
 //      usuario:contrasena
-//  Ese archivo NO se sube a GitHub (esta en .gitignore),
-//  igual que token.txt.
 // ============================================================
 
 import java.io.IOException;
@@ -30,8 +28,7 @@ import java.util.Base64;
 
 public class ClienteApi {
 
-    // -> LA LINEA QUE CAMBIAS: la URL de TU api.
-    //    En local es localhost. Ya desplegada, aqui va la de Railway.
+
     public static final String URL_BASE = "http://localhost:8080";
 
     private final HttpClient cliente = HttpClient.newHttpClient();
@@ -53,9 +50,7 @@ public class ClienteApi {
         return respuesta.body();
     }
 
-    // Lee un archivo de configuracion buscandolo en la carpeta desde
-    // donde se corre el programa y, si ahi no esta, dentro de la
-    // carpeta bot-telegram (junto al pom.xml, ahi van estos archivos).
+
     private String leerArchivo(String nombre) throws IOException {
         Path ruta = Path.of(nombre);
         if (!Files.exists(ruta)) {

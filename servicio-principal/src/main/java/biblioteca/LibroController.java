@@ -24,7 +24,7 @@ public class LibroController {
     record LibroDto(Long id, String titulo, String seccion, String autor, Integer multaPorDia) {}
     record AutorDto(Long id, String nombre, List<String> libros) {}
     record NuevoLibro(@NotBlank String titulo,
-                      @NotNull @Pattern(regexp = "(?i)infantil|general|referencia") String seccion,
+                      @NotNull @Pattern(regexp = "(?i)infantil|general|fantasia|gays|eutopia") String seccion,
                       @NotNull Long autorId) {}
 
     private LibroDto dto(Libro l) {

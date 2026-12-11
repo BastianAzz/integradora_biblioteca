@@ -22,14 +22,11 @@ public class ConexionBot extends TelegramLongPollingBot {
 
     @Override
     public String getBotUsername() {
-        // -> UNICA LINEA QUE SE CAMBIA: el nombre de tu bot, sin la @
         return "Integradora_Bastianbot";
     }
 
     @Override
     public String getBotToken() {
-        // El token se lee del archivo token.txt (ese archivo NO se sube a GitHub).
-        // El archivo va en la carpeta bot-telegram, junto al pom.xml.
         try {
             return Files.readString(buscarArchivo("token.txt")).trim();
         } catch (IOException e) {
@@ -37,10 +34,6 @@ public class ConexionBot extends TelegramLongPollingBot {
         }
     }
 
-    // Busca un archivo de configuracion en la carpeta desde donde se
-    // corre el programa y, si ahi no esta, dentro de bot-telegram.
-    // Asi funciona igual si abriste el proyecto en la carpeta
-    // bot-telegram o en la carpeta del repositorio completo.
     static Path buscarArchivo(String nombre) {
         Path directo = Path.of(nombre);
         if (Files.exists(directo)) {
