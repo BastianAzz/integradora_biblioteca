@@ -1,0 +1,12 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>utez</groupId>
+  <artifactId>biblioteca</artifactId>
+  <version>1.0</version>
+  <packaging>pom</packaging>
+  <modules>
+    <module>servicio-multas</module>
+    <module>servicio-principal</module>
+    <module>bot-telegram</module>
+  </modules>
+</project>

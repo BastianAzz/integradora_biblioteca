@@ -1,0 +1,13 @@
+services:
+  mysql:
+    image: mysql:8
+    container_name: biblioteca-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: biblioteca
+    ports:
+      - "3306:3306"
+    volumes:
+      - datos:/var/lib/mysql
+volumes:
+  datos:

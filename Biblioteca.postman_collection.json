@@ -1,0 +1,161 @@
+{
+ "info": {
+  "name": "Biblioteca",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://localhost:8080"
+  }
+ ],
+ "item": [
+  {
+   "name": "1 GET lista (200)",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": "{{baseUrl}}/api/libros"
+   }
+  },
+  {
+   "name": "2 GET por id (200)",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": "{{baseUrl}}/api/libros/1"
+   }
+  },
+  {
+   "name": "3 GET id inexistente (404)",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": "{{baseUrl}}/api/libros/999"
+   }
+  },
+  {
+   "name": "4 GET libros de un autor (200)",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": "{{baseUrl}}/api/autores/1/libros"
+   }
+  },
+  {
+   "name": "5 GET autor inexistente (404)",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": "{{baseUrl}}/api/autores/999/libros"
+   }
+  },
+  {
+   "name": "6 POST sin credenciales (401)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/libros",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"titulo\": \"El llano en llamas\",\n  \"seccion\": \"General\",\n  \"autorId\": 1\n}"
+    }
+   }
+  },
+  {
+   "name": "7 POST credenciales malas (401)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/libros",
+    "auth": {
+     "type": "basic",
+     "basic": [
+      {
+       "key": "username",
+       "value": "admin"
+      },
+      {
+       "key": "password",
+       "value": "mala"
+      }
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"titulo\": \"El llano en llamas\",\n  \"seccion\": \"General\",\n  \"autorId\": 1\n}"
+    }
+   }
+  },
+  {
+   "name": "8 POST correcto (201)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/libros",
+    "auth": {
+     "type": "basic",
+     "basic": [
+      {
+       "key": "username",
+       "value": "admin"
+      },
+      {
+       "key": "password",
+       "value": "Biblioteca2026"
+      }
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"titulo\": \"El llano en llamas\",\n  \"seccion\": \"General\",\n  \"autorId\": 1\n}"
+    }
+   }
+  },
+  {
+   "name": "9 POST datos faltantes (400)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/libros",
+    "auth": {
+     "type": "basic",
+     "basic": [
+      {
+       "key": "username",
+       "value": "admin"
+      },
+      {
+       "key": "password",
+       "value": "Biblioteca2026"
+      }
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"titulo\": \"\"\n}"
+    }
+   }
+  }
+ ]
+}
