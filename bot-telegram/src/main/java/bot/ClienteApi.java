@@ -29,7 +29,7 @@ import java.util.Base64;
 public class ClienteApi {
 
 
-    private static final String URL_BASE = "hhttps://zippy-compassion-production-520fdfdd.up.railway.app";
+    private static final String URL_BASE = "https://zippy-compassion-production-520fdfdd.up.railway.app";
     private final HttpClient cliente = HttpClient.newHttpClient();
 
     public String get(String ruta) throws IOException, InterruptedException {
