@@ -29,8 +29,7 @@ import java.util.Base64;
 public class ClienteApi {
 
 
-    public static final String URL_BASE = "http://localhost:8080";
-
+    private static final String URL_BASE = "https://zippy-compassion-production-520fdfdd.up.railway.app";
     private final HttpClient cliente = HttpClient.newHttpClient();
 
     public String get(String ruta) throws IOException, InterruptedException {
@@ -77,3 +76,5 @@ public class ClienteApi {
         return respuesta.statusCode();
     }
 }
+
+//hace los get y post al principal y manda el basic auth

@@ -25,20 +25,20 @@ public class LogicaBot {
             return "La API no responde en este momento. Intenta mas tarde.";
         }
     }
-
+//pide get/api/libros y muestra libro con autor,seccion y multa
     private String listar() throws Exception {
         JSONArray lista = new JSONArray(api.get("/api/libros"));
         StringBuilder texto = new StringBuilder();
         for (int i = 0; i < lista.length(); i++) texto.append(formato(lista.getJSONObject(i))).append("\n");
         return texto.isEmpty() ? "No hay libros." : texto.toString();
     }
-
+//pide get/api/libros/2  si no existe dice que no existe dah
     private String buscar(String id) throws Exception {
         if (!id.matches("\\d+")) return "Usa: buscar <id>";
         String json = api.get("/api/libros/" + id);
         return json == null ? "No existe un libro con id " + id : formato(new JSONObject(json));
     }
-
+//pide get/api/autores muestra cada autor con sus libros, es la vista relacion
     private String autores() throws Exception {
         JSONArray lista = new JSONArray(api.get("/api/autores"));
         StringBuilder texto = new StringBuilder();
@@ -49,7 +49,8 @@ public class LogicaBot {
         }
         return texto.isEmpty() ? "No hay autores." : texto.toString();
     }
-
+//hace post con basic auth de agregar ej. agregar El hada de los dientes | fantasia | 1
+    //y responde con "libro creado" y sale 201
     private String agregar(String datos) throws Exception {
         String[] d = datos.split("\\|");
         if (d.length != 3 || !d[2].trim().matches("\\d+")) return AYUDA;
@@ -66,10 +67,12 @@ public class LogicaBot {
             default -> "No se pudo crear (estado " + estado + ").";
         };
     }
-
+//el formato xd pues que mas seria dah
     private String formato(JSONObject l) {
         String multa = l.has("multaPorDia") ? "$" + l.getInt("multaPorDia") + " por dia" : "no disponible";
         return l.getInt("id") + ". " + l.getString("titulo") + " - " + l.getString("autor")
                 + " [" + l.getString("seccion") + "] Multa: " + multa;
     }
 }
+
+//comandos del bot

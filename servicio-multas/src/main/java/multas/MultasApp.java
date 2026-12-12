@@ -25,3 +25,5 @@ public class MultasApp {
         return new Multa(seccion, dias, tarifa, tarifa * dias);
     }
 }
+
+//tiene mapa de tarifas y endpoint /api/multas

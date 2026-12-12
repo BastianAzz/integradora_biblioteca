@@ -20,3 +20,4 @@ public class Libro {
         this.autor = autor;
     }
 }
+//tiene many to one hacia autor (autor id)

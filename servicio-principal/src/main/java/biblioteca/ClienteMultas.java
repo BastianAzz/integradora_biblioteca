@@ -6,7 +6,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
-
+//hace llamada http al aux, es la que havce el papel de service
 @Component
 public class ClienteMultas {
     private final RestClient http;
@@ -28,3 +28,5 @@ public class ClienteMultas {
         }
     }
 }
+
+//hace la llamada http al servicio de multas con tiempo lim y try/catch

@@ -12,6 +12,7 @@ import org.springframework.security.core.userdetails.User;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
+//aqui esta el basic auth
 @SpringBootApplication
 public class BibliotecaApp {
     public static void main(String[] args) {
@@ -48,3 +49,5 @@ public class BibliotecaApp {
         };
     }
 }
+
+//arranca la app, configura basic auth y crea datos inicialessi esta vacia la base

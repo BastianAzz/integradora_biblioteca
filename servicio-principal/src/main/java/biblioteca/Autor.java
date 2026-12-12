@@ -16,3 +16,5 @@ public class Autor {
     protected Autor() {}
     Autor(String nombre) { this.nombre = nombre; }
 }
+
+//enteudades que tiene de uno a muchos hacia autor

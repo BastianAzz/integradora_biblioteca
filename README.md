@@ -2,8 +2,11 @@
 
 Bot de Telegram -> servicio-principal (Spring + MySQL) -> servicio-multas (Spring)
 
-- URL servicio principal: http://localhost:8080
+- URL servicio principal: http://localhost:8080 
+- [https://zippy-compassion-production-520fdfdd.up.railway.app](https://zippy-compassion-production-520fdfdd.up.railway.app)
 - URL servicio de multas: http://localhost:8081
+- Servicio auxiliar (multas): 
+- [https://integradorabiblioteca-production-2d5f0009.up.railway.app](https://integradorabiblioteca-production-2d5f0009.up.railway.app)
 - Username del bot: Integradora_Bastianbot
 - Credenciales de prueba (Basic Auth): admin / Biblioteca2026
 

@@ -30,7 +30,7 @@ public class LibroController {
     private LibroDto dto(Libro l) {
         return new LibroDto(l.id, l.titulo, l.seccion, l.autor.nombre, multas.porDia(l.seccion));
     }
-
+//enpoints , validacion y codigos 200...
     @GetMapping("/api/libros")
     List<LibroDto> listar() {
         return libros.findAll().stream().map(this::dto).toList();
