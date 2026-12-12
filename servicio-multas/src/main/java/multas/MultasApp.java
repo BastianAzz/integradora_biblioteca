@@ -20,8 +20,8 @@ public class MultasApp {
 
     @GetMapping("/api/multas")
     Multa calcular(@RequestParam String seccion, @RequestParam int dias) {
-        Integer tarifa = TARIFAS.get(seccion.toLowerCase());
-        if (tarifa == null || dias < 0) throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        int tarifa = TARIFAS.getOrDefault(seccion.toLowerCase(), 4);
+        if (dias < 0) throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         return new Multa(seccion, dias, tarifa, tarifa * dias);
     }
 }
