@@ -10,6 +10,8 @@ import org.springframework.web.client.RestClient;
 @Component
 public class ClienteMultas {
     private final RestClient http;
+    private long caidoHasta = 0;
+
 
     ClienteMultas(@Value("${multas.url}") String url) {
         var espera = new SimpleClientHttpRequestFactory();
@@ -20,10 +22,13 @@ public class ClienteMultas {
 
     // Si el auxiliar falla regresa null: el libro se responde sin la multa
     Integer porDia(String seccion) {
+        if (System.currentTimeMillis() < caidoHasta) return null;
         try {
             Map<?, ?> r = http.get().uri("/api/multas?seccion={s}&dias=1", seccion).retrieve().body(Map.class);
             return (Integer) r.get("multaPorDia");
         } catch (Exception e) {
+            System.out.println("Multas fallo: " + e.getMessage());
+            caidoHasta = System.currentTimeMillis() + 15000;
             return null;
         }
     }
